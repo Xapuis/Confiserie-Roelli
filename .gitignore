@@ -40,6 +40,9 @@ assets/images/fotos/*.jpg
 # Originales de las fotos de actualités (se publican las versiones de Fotos/web/)
 assets/images/Fotos/Actualité/
 
+# Carteles de horarios de fiestas: originales PNG (se publican las versiones de web/)
+assets/images/horaires-fetes/*.png
+
 # Solo conservar las versiones web optimizadas
 !assets/images/**/web/
 !assets/images/**/web/**

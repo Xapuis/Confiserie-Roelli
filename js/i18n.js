@@ -189,6 +189,22 @@ const translations = {
     'magasin.day5':  'Jours fériés',
     'magasin.day8':  'Sam, dim & jours fériés',
     'magasin.hours': "Horaires d'ouverture",
+    // Horaires de fin d'année (magasins.html, bandeau de la page d'accueil)
+    'fetes.title':    'Horaires de fin d’année',
+    'fetes.caption':  'Horaires de fin d’année par magasin et par date',
+    'fetes.date':     'Date',
+    'fetes.ferme':    'Fermé',
+    'fetes.voir_tableau': 'Voir tous les horaires en tableau',
+    'fetes.voeux':    'La famille Roelli et son personnel vous souhaitent de belles fêtes de fin d’année\u00A0!',
+    'fetes.avis':     'Horaires des fêtes',
+    'fetes.bandeau':  'Bonnes fêtes\u00A0!',
+    'fetes.carrousel':'Affiches des horaires de fin d’année',
+    'fetes.carrousel_role': 'carrousel',
+    'fetes.affiche':  'affiche',
+    'fetes.prec':     'Affiche précédente',
+    'fetes.suiv':     'Affiche suivante',
+    'fetes.agrandir': 'Agrandir l’affiche',
+    'fetes.fermer':   'Fermer',
 
     'histoire.home_body': 'Fondée en 1958 par la famille Roelli au cœur de Porrentruy, notre confiserie perpétue depuis plus de soixante ans un savoir-faire artisanal transmis de génération en génération.',
 
@@ -546,6 +562,22 @@ const translations = {
     'magasin.day5':  'Feiertage',
     'magasin.day8':  'Sa, So & Feiertage',
     'magasin.hours': 'Öffnungszeiten',
+    // Horaires de fin d'année (magasins.html, bandeau de la page d'accueil)
+    'fetes.title':    'Öffnungszeiten zum Jahresende',
+    'fetes.caption':  'Öffnungszeiten zum Jahresende nach Filiale und Datum',
+    'fetes.date':     'Datum',
+    'fetes.ferme':    'Geschlossen',
+    'fetes.voir_tableau': 'Alle Öffnungszeiten als Tabelle anzeigen',
+    'fetes.voeux':    'Die Familie Roelli und ihre Mitarbeitenden wünschen Ihnen schöne Festtage zum Jahresende!',
+    'fetes.avis':     'Festtags-Öffnungszeiten',
+    'fetes.bandeau':  'Frohe Festtage!',
+    'fetes.carrousel':'Plakate mit den Öffnungszeiten zum Jahresende',
+    'fetes.carrousel_role': 'Karussell',
+    'fetes.affiche':  'Plakat',
+    'fetes.prec':     'Vorheriges Plakat',
+    'fetes.suiv':     'Nächstes Plakat',
+    'fetes.agrandir': 'Plakat vergrössern',
+    'fetes.fermer':   'Schliessen',
 
     'histoire.home_body': '1958 von der Familie Roelli im Herzen von Porrentruy gegründet, pflegt unsere Confiserie seit über sechzig Jahren ein handwerkliches Können, das von Generation zu Generation weitergegeben wird.',
 
@@ -903,6 +935,22 @@ const translations = {
     'magasin.day5':  'Public holidays',
     'magasin.day8':  'Sat, Sun & public holidays',
     'magasin.hours': 'Opening hours',
+    // Horaires de fin d'année (magasins.html, bandeau de la page d'accueil)
+    'fetes.title':    'End-of-year opening hours',
+    'fetes.caption':  'End-of-year opening hours by shop and date',
+    'fetes.date':     'Date',
+    'fetes.ferme':    'Closed',
+    'fetes.voir_tableau': 'See all opening hours as a table',
+    'fetes.voeux':    'The Roelli family and their staff wish you a wonderful festive season!',
+    'fetes.avis':     'Holiday opening hours',
+    'fetes.bandeau':  'Happy holidays!',
+    'fetes.carrousel':'End-of-year opening hours posters',
+    'fetes.carrousel_role': 'carousel',
+    'fetes.affiche':  'poster',
+    'fetes.prec':     'Previous poster',
+    'fetes.suiv':     'Next poster',
+    'fetes.agrandir': 'Enlarge poster',
+    'fetes.fermer':   'Close',
 
     'histoire.home_body': 'Founded in 1958 by the Roelli family in the heart of Porrentruy, our confiserie has been passing on more than sixty years of craftsmanship from one generation to the next.',
 
@@ -1260,6 +1308,22 @@ const translations = {
     'magasin.day5':  'Giorni festivi',
     'magasin.day8':  'Sab, dom e festivi',
     'magasin.hours': 'Orari di apertura',
+    // Horaires de fin d'année (magasins.html, bandeau de la page d'accueil)
+    'fetes.title':    'Orari di fine anno',
+    'fetes.caption':  'Orari di fine anno per negozio e per data',
+    'fetes.date':     'Data',
+    'fetes.ferme':    'Chiuso',
+    'fetes.voir_tableau': 'Vedi tutti gli orari in tabella',
+    'fetes.voeux':    'La famiglia Roelli e il suo personale vi augurano buone feste di fine anno!',
+    'fetes.avis':     'Orari delle feste',
+    'fetes.bandeau':  'Buone feste!',
+    'fetes.carrousel':'Locandine degli orari di fine anno',
+    'fetes.carrousel_role': 'carosello',
+    'fetes.affiche':  'locandina',
+    'fetes.prec':     'Locandina precedente',
+    'fetes.suiv':     'Locandina successiva',
+    'fetes.agrandir': 'Ingrandisci la locandina',
+    'fetes.fermer':   'Chiudi',
 
     'histoire.home_body': 'Fondata nel 1958 dalla famiglia Roelli nel cuore di Porrentruy, la nostra confetteria porta avanti da oltre sessant\'anni un saper fare artigianale tramandato di generazione in generazione.',
 
@@ -1465,6 +1529,8 @@ function setLanguage(lang) {
     btn.setAttribute('aria-pressed', btn.dataset.lang === lang ? 'true' : 'false');
   });
   applyTranslations(lang);
+  /* Pour les contenus construits en JS (horaires-fetes.js). */
+  document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
 }
 
 document.addEventListener('DOMContentLoaded', () => {

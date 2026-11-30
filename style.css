@@ -2924,6 +2924,562 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   border-top: 1px solid rgba(93, 64, 55, 0.1);
 }
 
+/* ── Horaires de fin d'année (magasins.html#horaires-fetes) ──
+   Contenu construit par js/horaires-fetes.js : un tableau dates ×
+   magasins dès 768px, une carte par magasin en dessous (une seule
+   des deux vues est affichée, donc lue par les lecteurs d'écran).
+   « Fermé » : fond --color-primary-light, texte --color-primary
+   (4,88:1, AA). Le tout est [hidden] une fois les fêtes passées. */
+.fetes {
+  padding: 4rem 0 0;
+  scroll-margin-top: var(--nav-h);
+}
+
+.fetes__title { margin-bottom: 2rem; }
+
+.fetes__plier { margin-top: 0.5rem; }
+
+/* Résumé : un lien de texte (pas un bouton) ; la flèche pivote à l'ouverture. */
+.fetes__resume {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 44px;
+  margin: 0 auto;
+  width: fit-content;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--color-primary-dark);
+}
+
+.fetes__resume::-webkit-details-marker { display: none; }
+
+.fetes__resume > span {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.fetes__resume:hover { color: var(--color-primary); }
+.fetes__resume:hover > span { text-decoration-color: currentColor; }
+
+.fetes__resume:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.fetes__chevron { transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.fetes__plier[open] .fetes__chevron { transform: rotate(180deg); }
+
+/* Ouverture : le tableau apparaît en douceur (transform + opacity). */
+.fetes__plier[open] .fetes__tableau {
+  margin-top: 1.25rem;
+  animation: fetes-deplier 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes fetes-deplier {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fetes__chevron { transition: none; }
+  .fetes__plier[open] .fetes__tableau { animation: none; }
+}
+
+.fetes__voeux {
+  max-width: 34rem;
+  margin: 2.5rem auto 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--color-primary-dark);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.fetes__voeux::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin: 0 auto 1.25rem;
+  background: var(--color-accent-gold);
+}
+
+.fetes-ferme {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Mobile : cartes */
+.fetes-table { display: none; }
+
+.fetes-cartes {
+  display: grid;
+  gap: 1rem;
+}
+
+.fetes-carte {
+  background: #fff;
+  border: 1px solid rgba(93, 64, 55, 0.1);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem 1.25rem 0.75rem;
+}
+
+.fetes-carte__nom {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--color-accent-gold);
+}
+
+.fetes-carte__ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  border-bottom: 1px solid rgba(93, 64, 55, 0.1);
+  font-size: 0.95rem;
+}
+
+.fetes-carte__ligne:last-child { border-bottom: none; }
+
+/* 27 → 31 déc. : un filet doré marque le saut de dates */
+.fetes-carte__ligne.is-coupure { border-top: 1px solid var(--color-accent-gold); margin-top: -1px; }
+
+.fetes-carte__ligne dt { color: var(--color-text); font-weight: 700; }
+
+.fetes-carte__jour {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.fetes-carte__ligne dd {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fetes-carte__ligne.is-ferme dd .fetes-ferme { padding: 0.25rem 0.75rem; }
+
+@media (min-width: 560px) and (max-width: 767px) {
+  .fetes-cartes { grid-template-columns: 1fr 1fr; }
+}
+
+/* Écran large : tableau */
+@media (min-width: 768px) {
+  .fetes { padding-top: 4.5rem; }
+  .fetes-cartes { display: none; }
+
+  .fetes-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    table-layout: fixed;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Colonne des dates fixe, les 5 magasins se partagent le reste */
+  .fetes-table thead th:first-child { width: 10.5rem; }
+
+  .fetes-table thead th {
+    padding: 1.1rem 0.5rem 1rem;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-text);
+    text-align: center;
+    border-bottom: 2px solid var(--color-accent-gold);
+  }
+
+  .fetes-table tbody th {
+    padding: 0.6rem 1rem 0.6rem 1.5rem;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .fetes-table__jour {
+    display: inline-block;
+    width: 3.2rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+  }
+
+  .fetes-table__date { font-weight: 700; color: var(--color-text); }
+
+  .fetes-table td {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .fetes-table tbody tr { border-top: 1px solid rgba(93, 64, 55, 0.08); }
+  .fetes-table tbody tr:first-child { border-top: none; }
+  .fetes-table tbody tr.is-coupure { border-top: 1px solid var(--color-accent-gold); }
+  .fetes-table tbody tr:last-child > * { padding-bottom: 0.9rem; }
+  .fetes-table td:last-child { padding-right: 1rem; }
+
+  .fetes-table .fetes-ferme { font-size: 0.9rem; }
+}
+
+/* ── Bandeau des fêtes (index.html, entre la navigation et le hero) ──
+   Une ligne, tout le bandeau est le lien. « Bonnes fêtes ! » en blanc,
+   « Horaires des fêtes → » en doré clair #F0D27A (6,4:1 sur
+   --color-primary-dark, AA). Étoiles dorées en SVG de part
+   et d'autre (masquées sur petit écran), reflet doré toutes les 7 s
+   (aucun avec « réduire les animations »). Caché ([hidden]) après les fêtes. */
+.fetes[hidden],
+.fetes-bandeau[hidden] { display: none; }
+
+.fetes-bandeau {
+  --or-clair: #F0D27A;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-primary-dark);
+  border-top: 1px solid rgba(215, 179, 32, 0.35);
+  border-bottom: 1px solid rgba(215, 179, 32, 0.35);
+}
+
+/* Reflet : une bande dorée translucide qui traverse, puis repos. */
+.fetes-bandeau::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  background: linear-gradient(105deg, transparent 0%, rgba(240, 210, 122, 0) 25%,
+              rgba(240, 210, 122, 0.2) 50%, rgba(240, 210, 122, 0) 75%, transparent 100%);
+  transform: translateX(-110%);
+  animation: fetes-reflet 7s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite;
+  pointer-events: none;
+}
+
+@keyframes fetes-reflet {
+  0%   { transform: translateX(-110%); }
+  28%  { transform: translateX(400%); }
+  100% { transform: translateX(400%); }
+}
+
+.fetes-bandeau__lien {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 54px;
+  padding: 0 1rem;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+.fetes-bandeau__voeux {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+.fetes-bandeau__sep { color: var(--or-clair); opacity: 0.8; }
+
+.fetes-bandeau__cta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--or-clair);
+}
+
+.fetes-bandeau__texte {
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 210, 122, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.fetes-bandeau__fleche {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.fetes-bandeau__lien:hover .fetes-bandeau__texte { text-decoration-color: var(--or-clair); }
+.fetes-bandeau__lien:hover .fetes-bandeau__fleche,
+.fetes-bandeau__lien:focus-visible .fetes-bandeau__fleche { transform: translateX(5px); }
+
+.fetes-bandeau__lien:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+}
+
+.fetes-bandeau__deco {
+  flex: none;
+  width: 32px;
+  height: auto;
+  color: var(--or-clair);
+  opacity: 0.85;
+  display: none;
+}
+
+.fetes-bandeau__deco--droite { transform: scaleX(-1); }
+
+@media (min-width: 480px) {
+  .fetes-bandeau__deco { display: block; }
+  .fetes-bandeau__lien { gap: 0.7em; }
+}
+
+@media (min-width: 768px) {
+  .fetes-bandeau__lien { min-height: 62px; gap: 0.85em; }
+  .fetes-bandeau__voeux { font-size: 1.4rem; }
+  .fetes-bandeau__cta { font-size: 1.0625rem; }
+  .fetes-bandeau__deco { width: 40px; margin: 0 0.75rem; }
+}
+
+@media (max-width: 379px) {
+  .fetes-bandeau__lien { gap: 0.45em; padding: 0 0.75rem; }
+  .fetes-bandeau__voeux { font-size: 1.05rem; }
+  .fetes-bandeau__cta { font-size: 0.875rem; letter-spacing: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fetes-bandeau::after { animation: none; display: none; }
+}
+
+/* ── Carrousel des affiches (magasins.html#horaires-fetes) ──────────
+   Cartes superposées dans une scène, placées et animées (effet
+   « baraja ») par js/horaires-fetes.js. Le centre est à taille réelle,
+   ses voisines plus petites dépassent de chaque côté, les plus loin
+   s'effacent. Avant le script, seule la première affiche est vue. */
+.affiches {
+  --w: min(68vw, 300px);
+  --ratio: 0.8;                          /* écart entre cartes / largeur (lu par le JS) */
+  --pas: calc(var(--w) * var(--ratio));
+  --loin: 0.85;                          /* perte d'opacité au-delà de la 1re voisine (lu par le JS) */
+  margin: 0 auto 1.75rem;
+}
+
+.affiches__scene {
+  position: relative;
+  height: calc(var(--w) * 1.4145 + 3rem);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.affiche {
+  /* Position, échelle, pivot et opacité : posés en ligne par
+     js/horaires-fetes.js (repos) et animés par lui (trajet « baraja »,
+     transform et opacity seulement). Sans script : centrée. */
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  width: var(--w);
+  margin: 0;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(93, 64, 55, 0.2), 0 3px 8px rgba(93, 64, 55, 0.08);
+  transform: translateX(-50%);
+  will-change: transform, opacity;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.affiches:not(.is-pret) .affiche:not(:first-child) { opacity: 0; }
+
+.affiche[data-pos="loin"] { pointer-events: none; }
+
+.affiches__scene.is-glisse { cursor: grabbing; }
+
+.affiche__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+  -webkit-user-drag: none;
+}
+
+/* Loupe dans le coin ; toute l'affiche reste cliquable (clic géré
+   sur la scène par le script). */
+.affiche__agrandir {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(136, 14, 79, 0.9);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.4s ease;
+}
+
+.affiche:not([data-pos="centre"]) .affiche__agrandir { opacity: 0; }
+
+.affiches button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.affiche__agrandir:focus-visible { outline-width: 3px; outline-offset: 3px; }
+
+.affiches__controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.affiches__fleche {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-primary-dark);
+  border: 1px solid rgba(136, 14, 79, 0.25);
+  background: #fff;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.affiches__fleche:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: #fff;
+}
+
+.affiches__points { display: flex; }
+
+.affiches__point {
+  width: 28px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.affiches__point::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(93, 64, 55, 0.3);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.affiches__point[aria-current="true"]::before {
+  background: var(--color-primary);
+  transform: scale(1.35);
+}
+
+@media (min-width: 768px) {
+  .affiches {
+    --w: 320px;
+    --ratio: 0.84;
+    --loin: 0.4;
+    margin-bottom: 2rem;
+  }
+  .affiche[data-pos="loin"] { pointer-events: auto; }
+  /* Fondu sur les bords : les cartes lointaines s'effacent doucement. */
+  .affiches__scene {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .affiche__agrandir,
+  .affiches__point::before,
+  .fetes-bandeau__fleche { transition: none; }
+}
+
+/* ── Visionneuse (dialog modal) ────────────────────────────── */
+html:has(.visionneuse[open]) { overflow: hidden; }
+
+.visionneuse {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 4rem 0.75rem 1rem;
+  border: none;
+  background: transparent;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.visionneuse[open] { display: flex; }
+
+.visionneuse::backdrop { background: rgba(40, 22, 18, 0.88); }
+
+.visionneuse picture { display: block; width: 100%; max-width: 620px; margin: 0 auto; }
+
+.visionneuse__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.visionneuse__fermer {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-primary-dark);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.visionneuse__fermer:focus-visible { outline: 3px solid var(--color-accent-gold-on-dark); outline-offset: 2px; }
+
+@media (min-width: 768px) {
+  .visionneuse { padding: 2rem; align-items: center; }
+  .visionneuse picture { max-width: min(620px, calc((100vh - 4rem) * 0.707)); }
+  .visionneuse__fermer { top: 1.25rem; right: 1.25rem; }
+}
+
 /* ── Tables d'horaires ────────────────────────────────────── */
 .hours-table {
   width: 100%;

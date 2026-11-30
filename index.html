@@ -31,11 +31,13 @@
   <meta name="twitter:image" content="{{BASE_URL}}/assets/images/og/og-default.jpg">
   <meta name="twitter:image:alt" content="Intérieur de la Confiserie Roelli à Porrentruy">
   <link rel="preload" href="assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=38">
+  <link rel="stylesheet" href="style.css?v=39">
   <!-- Données structurées (schema.org) : entreprise et 5 magasins.
        Horaires recopiés des tableaux de magasins.html — à modifier ensemble,
        ici, dans magasins.html et dans tilleuls.html (Les Tilleuls).
-       build-deploy.sh s'arrête si les trois copies ne concordent pas. -->
+       build-deploy.sh s'arrête si les trois copies ne concordent pas.
+       specialOpeningHoursSpecification (fêtes) : copie de js/horaires-fetes.js,
+       vérifiée elle aussi par build-deploy.sh. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -119,6 +121,64 @@
             "closes": "12:30"
           }
         ],
+        "specialOpeningHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-24",
+            "validThrough": "2026-12-24",
+            "opens": "06:00",
+            "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-25",
+            "validThrough": "2026-12-25",
+            "opens": "06:30",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-26",
+            "validThrough": "2026-12-26",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-27",
+            "validThrough": "2026-12-27",
+            "opens": "06:30",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-31",
+            "validThrough": "2026-12-31",
+            "opens": "06:00",
+            "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-01",
+            "validThrough": "2027-01-01",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-02",
+            "validThrough": "2027-01-02",
+            "opens": "06:30",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-03",
+            "validThrough": "2027-01-03",
+            "opens": "06:30",
+            "closes": "12:00"
+          }
+        ],
         "image": "{{BASE_URL}}/assets/images/magasins/web/porrentruy-magasin.jpg"
       },
       {
@@ -179,6 +239,64 @@
             "closes": "12:30"
           }
         ],
+        "specialOpeningHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-24",
+            "validThrough": "2026-12-24",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-25",
+            "validThrough": "2026-12-25",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-26",
+            "validThrough": "2026-12-26",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-27",
+            "validThrough": "2026-12-27",
+            "opens": "07:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-31",
+            "validThrough": "2026-12-31",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-01",
+            "validThrough": "2027-01-01",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-02",
+            "validThrough": "2027-01-02",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-03",
+            "validThrough": "2027-01-03",
+            "opens": "07:00",
+            "closes": "12:00"
+          }
+        ],
         "image": "{{BASE_URL}}/assets/images/magasins/web/tilleuls1.jpg"
       },
       {
@@ -234,6 +352,64 @@
             "opens": "07:00",
             "closes": "11:30"
           }
+        ],
+        "specialOpeningHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-24",
+            "validThrough": "2026-12-24",
+            "opens": "06:30",
+            "closes": "12:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-25",
+            "validThrough": "2026-12-25",
+            "opens": "07:30",
+            "closes": "11:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-26",
+            "validThrough": "2026-12-26",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-27",
+            "validThrough": "2026-12-27",
+            "opens": "07:30",
+            "closes": "11:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-31",
+            "validThrough": "2026-12-31",
+            "opens": "06:30",
+            "closes": "12:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-01",
+            "validThrough": "2027-01-01",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-02",
+            "validThrough": "2027-01-02",
+            "opens": "07:30",
+            "closes": "11:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-03",
+            "validThrough": "2027-01-03",
+            "opens": "07:30",
+            "closes": "11:30"
+          }
         ]
       },
       {
@@ -273,6 +449,43 @@
               "Sunday",
               "PublicHolidays"
             ],
+            "opens": "06:00",
+            "closes": "12:00"
+          }
+        ],
+        "specialOpeningHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-24",
+            "validThrough": "2026-12-24",
+            "opens": "06:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-25",
+            "validThrough": "2026-12-25",
+            "opens": "07:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-26",
+            "validThrough": "2026-12-26",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-27",
+            "validThrough": "2026-12-27",
+            "opens": "07:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-31",
+            "validThrough": "2026-12-31",
             "opens": "06:00",
             "closes": "12:00"
           }
@@ -336,6 +549,64 @@
             "dayOfWeek": [
               "PublicHolidays"
             ],
+            "opens": "07:00",
+            "closes": "12:00"
+          }
+        ],
+        "specialOpeningHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-24",
+            "validThrough": "2026-12-24",
+            "opens": "06:00",
+            "closes": "12:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-25",
+            "validThrough": "2026-12-25",
+            "opens": "07:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-26",
+            "validThrough": "2026-12-26",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-27",
+            "validThrough": "2026-12-27",
+            "opens": "07:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-31",
+            "validThrough": "2026-12-31",
+            "opens": "06:00",
+            "closes": "12:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-01",
+            "validThrough": "2027-01-01",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-02",
+            "validThrough": "2027-01-02",
+            "opens": "07:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-03",
+            "validThrough": "2027-01-03",
             "opens": "07:00",
             "closes": "12:00"
           }
@@ -449,6 +720,19 @@
   </header>
 
   <main id="contenu" tabindex="-1">
+
+    <!-- BANDEAU DES FÊTES — sous la navigation, avant le hero. Cachée par
+         défaut ; js/horaires-fetes.js l'affiche jusqu'à la dernière date
+         des fêtes (heure de Zurich), puis elle disparaît sans laisser de vide. -->
+    <p class="fetes-bandeau" data-fetes hidden>
+      <a href="magasins.html#horaires-fetes" class="fetes-bandeau__lien">
+        <svg class="fetes-bandeau__deco" viewBox="0 0 40 24" width="40" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M29 5Q29 12 36 12Q29 12 29 19Q29 12 22 12Q29 12 29 5Z"/><path d="M16 2.9Q16 6.5 19.6 6.5Q16 6.5 16 10.1Q16 6.5 12.4 6.5Q16 6.5 16 2.9Z"/><path d="M13 15.6Q13 18 15.4 18Q13 18 13 20.4Q13 18 10.6 18Q13 18 13 15.6Z"/><circle cx="5" cy="12" r="1"/><circle cx="21" cy="21" r="0.8"/><circle cx="38" cy="3.5" r="0.8"/></svg>
+        <span class="fetes-bandeau__voeux" data-i18n="fetes.bandeau">Bonnes fêtes&nbsp;!</span>
+        <span class="fetes-bandeau__sep" aria-hidden="true">·</span>
+        <span class="fetes-bandeau__cta"><span class="fetes-bandeau__texte" data-i18n="fetes.avis">Horaires des fêtes</span><span class="fetes-bandeau__fleche" aria-hidden="true">→</span></span>
+        <svg class="fetes-bandeau__deco fetes-bandeau__deco--droite" viewBox="0 0 40 24" width="40" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M29 5Q29 12 36 12Q29 12 29 19Q29 12 22 12Q29 12 29 5Z"/><path d="M16 2.9Q16 6.5 19.6 6.5Q16 6.5 16 10.1Q16 6.5 12.4 6.5Q16 6.5 16 2.9Z"/><path d="M13 15.6Q13 18 15.4 18Q13 18 13 20.4Q13 18 10.6 18Q13 18 13 15.6Z"/><circle cx="5" cy="12" r="1"/><circle cx="21" cy="21" r="0.8"/><circle cx="38" cy="3.5" r="0.8"/></svg>
+      </a>
+    </p>
 
     <!-- HERO — 3 fotos reales en carrusel CSS -->
     <section class="hero hero--gallery" id="accueil" aria-label="Accueil">
@@ -821,7 +1105,8 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js?v=38"></script>
-  <script src="js/main.js?v=38"></script>
+  <script src="js/i18n.js?v=39"></script>
+  <script src="js/horaires-fetes.js?v=39"></script>
+  <script src="js/main.js?v=39"></script>
 </body>
 </html>

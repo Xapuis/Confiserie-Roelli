@@ -22,7 +22,8 @@
 #  S'arrête avec une erreur si une page référence un fichier introuvable,
 #  ou si les données des magasins (horaires, coordonnées, carte, téléphone,
 #  adresse) ne concordent pas entre index.html, magasins.html, tilleuls.html
-#  et llms.txt (horaires).
+#  et llms.txt (horaires), ou si les horaires des fêtes du JSON-LD
+#  (specialOpeningHoursSpecification) diffèrent de js/horaires-fetes.js.
 # ----------------------------------------------------------------------------
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -39,6 +40,7 @@ PAGES = ["index", "patisserie", "boulangerie", "confiserie", "magasins",
          "histoire", "tilleuls", "contact", "actualites", "404",
          "mentions-legales"]
 ALWAYS = [".htaccess", "favicon.ico", "style.css", "js/i18n.js", "js/main.js",
+          "js/horaires-fetes.js",
           "robots.txt", "sitemap.xml", "llms.txt"]
 WITH_BASE_URL = (".html", ".txt", ".xml")
 OUT = "deploy"
@@ -95,6 +97,25 @@ for node in ref.values():
     for o in node["openingHoursSpecification"]:
         if f"{o['opens']}–{o['closes']}" not in m.group(1):
             errors.append(f"llms.txt : « {street} » n'affiche pas {o['opens']}–{o['closes']}")
+
+# Horaires des fêtes : js/horaires-fetes.js est la source ; le JSON-LD de
+# chaque magasin, sur chaque page, doit en être la copie exacte (jour fermé :
+# opens et closes "00:00").
+with open("js/horaires-fetes.js", encoding="utf-8") as f:
+    m = re.search(r"/\* DONNÉES \*/(.*?)/\* FIN DES DONNÉES \*/", f.read(), re.S)
+try:
+    fetes = {mag["id"]: [{"@type": "OpeningHoursSpecification", "validFrom": d, "validThrough": d,
+                          "opens": h[0] if h else "00:00", "closes": h[1] if h else "00:00"}
+                         for d, h in sorted(mag["jours"].items())]
+             for mag in json.loads(m.group(1))["magasins"]}
+except (AttributeError, ValueError, KeyError) as e:
+    errors.append(f"js/horaires-fetes.js : données illisibles ({e})")
+    fetes = {}
+for page in ("index.html", "magasins.html", "tilleuls.html"):
+    for node_id, node in jsonld_nodes(page).items():
+        attendu = fetes.get(node_id.rsplit("#", 1)[-1], [])
+        if node.get("specialOpeningHoursSpecification", []) != attendu:
+            errors.append(f"{page} : horaires des fêtes de « {node['name']} » différents de js/horaires-fetes.js")
 
 if errors:
     print("ERREUR — données des magasins incohérentes :", *errors, sep="\n  ")

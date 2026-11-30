@@ -31,11 +31,13 @@
   <meta name="twitter:image" content="{{BASE_URL}}/assets/images/og/og-magasins.jpg">
   <meta name="twitter:image:alt" content="Le magasin de la Confiserie Roelli à Porrentruy">
   <link rel="preload" href="assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=38">
+  <link rel="stylesheet" href="style.css?v=39">
   <!-- Données structurées (schema.org) : entreprise et 5 magasins.
        Horaires recopiés des tableaux de magasins.html — à modifier ensemble,
        ici, dans magasins.html et dans tilleuls.html (Les Tilleuls).
-       build-deploy.sh s'arrête si les trois copies ne concordent pas. -->
+       build-deploy.sh s'arrête si les trois copies ne concordent pas.
+       specialOpeningHoursSpecification (fêtes) : copie de js/horaires-fetes.js,
+       vérifiée elle aussi par build-deploy.sh. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -119,6 +121,64 @@
             "closes": "12:30"
           }
         ],
+        "specialOpeningHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-24",
+            "validThrough": "2026-12-24",
+            "opens": "06:00",
+            "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-25",
+            "validThrough": "2026-12-25",
+            "opens": "06:30",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-26",
+            "validThrough": "2026-12-26",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-27",
+            "validThrough": "2026-12-27",
+            "opens": "06:30",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-31",
+            "validThrough": "2026-12-31",
+            "opens": "06:00",
+            "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-01",
+            "validThrough": "2027-01-01",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-02",
+            "validThrough": "2027-01-02",
+            "opens": "06:30",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-03",
+            "validThrough": "2027-01-03",
+            "opens": "06:30",
+            "closes": "12:00"
+          }
+        ],
         "image": "{{BASE_URL}}/assets/images/magasins/web/porrentruy-magasin.jpg"
       },
       {
@@ -179,6 +239,64 @@
             "closes": "12:30"
           }
         ],
+        "specialOpeningHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-24",
+            "validThrough": "2026-12-24",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-25",
+            "validThrough": "2026-12-25",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-26",
+            "validThrough": "2026-12-26",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-27",
+            "validThrough": "2026-12-27",
+            "opens": "07:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-31",
+            "validThrough": "2026-12-31",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-01",
+            "validThrough": "2027-01-01",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-02",
+            "validThrough": "2027-01-02",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-03",
+            "validThrough": "2027-01-03",
+            "opens": "07:00",
+            "closes": "12:00"
+          }
+        ],
         "image": "{{BASE_URL}}/assets/images/magasins/web/tilleuls1.jpg"
       },
       {
@@ -234,6 +352,64 @@
             "opens": "07:00",
             "closes": "11:30"
           }
+        ],
+        "specialOpeningHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-24",
+            "validThrough": "2026-12-24",
+            "opens": "06:30",
+            "closes": "12:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-25",
+            "validThrough": "2026-12-25",
+            "opens": "07:30",
+            "closes": "11:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-26",
+            "validThrough": "2026-12-26",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-27",
+            "validThrough": "2026-12-27",
+            "opens": "07:30",
+            "closes": "11:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-31",
+            "validThrough": "2026-12-31",
+            "opens": "06:30",
+            "closes": "12:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-01",
+            "validThrough": "2027-01-01",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-02",
+            "validThrough": "2027-01-02",
+            "opens": "07:30",
+            "closes": "11:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-03",
+            "validThrough": "2027-01-03",
+            "opens": "07:30",
+            "closes": "11:30"
+          }
         ]
       },
       {
@@ -273,6 +449,43 @@
               "Sunday",
               "PublicHolidays"
             ],
+            "opens": "06:00",
+            "closes": "12:00"
+          }
+        ],
+        "specialOpeningHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-24",
+            "validThrough": "2026-12-24",
+            "opens": "06:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-25",
+            "validThrough": "2026-12-25",
+            "opens": "07:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-26",
+            "validThrough": "2026-12-26",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-27",
+            "validThrough": "2026-12-27",
+            "opens": "07:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-31",
+            "validThrough": "2026-12-31",
             "opens": "06:00",
             "closes": "12:00"
           }
@@ -336,6 +549,64 @@
             "dayOfWeek": [
               "PublicHolidays"
             ],
+            "opens": "07:00",
+            "closes": "12:00"
+          }
+        ],
+        "specialOpeningHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-24",
+            "validThrough": "2026-12-24",
+            "opens": "06:00",
+            "closes": "12:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-25",
+            "validThrough": "2026-12-25",
+            "opens": "07:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-26",
+            "validThrough": "2026-12-26",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-27",
+            "validThrough": "2026-12-27",
+            "opens": "07:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-31",
+            "validThrough": "2026-12-31",
+            "opens": "06:00",
+            "closes": "12:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-01",
+            "validThrough": "2027-01-01",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-02",
+            "validThrough": "2027-01-02",
+            "opens": "07:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-03",
+            "validThrough": "2027-01-03",
             "opens": "07:00",
             "closes": "12:00"
           }
@@ -449,6 +720,92 @@
         <div class="section__gold-line" aria-hidden="true"></div>
         <h1 class="page-hero__title" data-i18n="magasin.title">Nos magasins</h1>
         <p class="page-hero__sub" data-i18n="magasins.sub">5 points de vente dans le Jura</p>
+      </div>
+    </section>
+
+    <!-- HORAIRES DE FIN D'ANNÉE — le tableau est construit par
+         js/horaires-fetes.js (seule source des dates et heures). Caché
+         par défaut : le script l'affiche jusqu'à la dernière date des
+         fêtes (heure de Zurich), puis il ne laisse aucune trace. -->
+    <section class="fetes" id="horaires-fetes" aria-labelledby="fetes-title" data-fetes hidden>
+      <div class="container">
+        <div class="section__gold-line section__gold-line--center" aria-hidden="true"></div>
+        <h2 class="section__title text-center fetes__title" id="fetes-title" data-i18n="fetes.title">Horaires de fin d’année</h2>
+
+        <!-- CARROUSEL DES AFFICHES — une affiche par magasin (originaux dans
+             assets/images/horaires-fetes/, versions web dans web/).
+             Texte alternatif = contenu complet de l'affiche, en français.
+             Pas de défilement automatique : on passe les affiches à la main
+             (flèches, puces, glissement, clavier, carte de côté). Animation
+             « baraja » et visionneuse : js/horaires-fetes.js ; changement
+             direct si l'utilisateur l'a demandé (prefers-reduced-motion). -->
+        <div class="affiches" data-affiches role="region" aria-roledescription="carrousel" aria-label="Affiches des horaires de fin d’année">
+          <div class="affiches__scene" aria-live="polite">
+          <figure class="affiche" role="group" aria-roledescription="affiche" aria-label="Porrentruy">
+            <picture>
+              <source srcset="assets/images/horaires-fetes/web/horaires-porrentruy-480.webp 480w, assets/images/horaires-fetes/web/horaires-porrentruy-800.webp 800w, assets/images/horaires-fetes/web/horaires-porrentruy.webp 1200w" sizes="(min-width: 768px) 340px, 68vw" type="image/webp">
+              <img src="assets/images/horaires-fetes/web/horaires-porrentruy.jpg" width="800" height="1131" class="affiche__img" alt="Horaires de fin d’année, Porrentruy, fêtes 2026 – 2027 : jeudi 24 décembre, 6h – 17h ; vendredi 25 décembre, 6h30 – 12h ; samedi 26 décembre, fermé ; dimanche 27 décembre, 6h30 – 12h ; jeudi 31 décembre, 6h – 17h ; vendredi 1er janvier, fermé ; samedi 2 janvier, 6h30 – 12h ; dimanche 3 janvier, 6h30 – 12h. La famille Roelli et son personnel vous souhaitent de belles fêtes de fin d’année !" decoding="async">
+            </picture>
+            <button type="button" class="affiche__agrandir" aria-label="Agrandir l’affiche : Porrentruy"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg></button>
+          </figure>
+          <figure class="affiche" role="group" aria-roledescription="affiche" aria-label="Les Tilleuls">
+            <picture>
+              <source srcset="assets/images/horaires-fetes/web/horaires-tilleuls-480.webp 480w, assets/images/horaires-fetes/web/horaires-tilleuls-800.webp 800w, assets/images/horaires-fetes/web/horaires-tilleuls.webp 1200w" sizes="(min-width: 768px) 340px, 68vw" type="image/webp">
+              <img src="assets/images/horaires-fetes/web/horaires-tilleuls.jpg" width="800" height="1131" class="affiche__img" alt="Horaires de fin d’année, Les Tilleuls, fêtes 2026 – 2027 : jeudi 24 décembre, fermé ; vendredi 25 décembre, fermé ; samedi 26 décembre, fermé ; dimanche 27 décembre, 7h – 12h ; jeudi 31 décembre, fermé ; vendredi 1er janvier, fermé ; samedi 2 janvier, fermé ; dimanche 3 janvier, 7h – 12h. La famille Roelli et son personnel vous souhaitent de belles fêtes de fin d’année !" loading="lazy" decoding="async">
+            </picture>
+            <button type="button" class="affiche__agrandir" aria-label="Agrandir l’affiche : Les Tilleuls"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg></button>
+          </figure>
+          <figure class="affiche" role="group" aria-roledescription="affiche" aria-label="Boncourt">
+            <picture>
+              <source srcset="assets/images/horaires-fetes/web/horaires-boncourt-480.webp 480w, assets/images/horaires-fetes/web/horaires-boncourt-800.webp 800w, assets/images/horaires-fetes/web/horaires-boncourt.webp 1200w" sizes="(min-width: 768px) 340px, 68vw" type="image/webp">
+              <img src="assets/images/horaires-fetes/web/horaires-boncourt.jpg" width="800" height="1131" class="affiche__img" alt="Horaires de fin d’année, Boncourt, fêtes 2026 – 2027 : jeudi 24 décembre, 6h30 – 12h30 ; vendredi 25 décembre, 7h30 – 11h30 ; samedi 26 décembre, fermé ; dimanche 27 décembre, 7h30 – 11h30 ; jeudi 31 décembre, 6h30 – 12h30 ; vendredi 1er janvier, fermé ; samedi 2 janvier, 7h30 – 11h30 ; dimanche 3 janvier, 7h30 – 11h30. La famille Roelli et son personnel vous souhaitent de belles fêtes de fin d’année !" loading="lazy" decoding="async">
+            </picture>
+            <button type="button" class="affiche__agrandir" aria-label="Agrandir l’affiche : Boncourt"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg></button>
+          </figure>
+          <figure class="affiche" role="group" aria-roledescription="affiche" aria-label="Chevenez">
+            <picture>
+              <source srcset="assets/images/horaires-fetes/web/horaires-chevenez-480.webp 480w, assets/images/horaires-fetes/web/horaires-chevenez-800.webp 800w, assets/images/horaires-fetes/web/horaires-chevenez.webp 1200w" sizes="(min-width: 768px) 340px, 68vw" type="image/webp">
+              <img src="assets/images/horaires-fetes/web/horaires-chevenez.jpg" width="800" height="1131" class="affiche__img" alt="Horaires de fin d’année, Chevenez, fêtes 2026 – 2027 : jeudi 24 décembre, 6h – 12h ; vendredi 25 décembre, 7h – 12h ; samedi 26 décembre, fermé ; dimanche 27 décembre, 7h – 12h ; jeudi 31 décembre, 6h – 12h. La famille Roelli et son personnel vous souhaitent de belles fêtes de fin d’année !" loading="lazy" decoding="async">
+            </picture>
+            <button type="button" class="affiche__agrandir" aria-label="Agrandir l’affiche : Chevenez"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg></button>
+          </figure>
+          <figure class="affiche" role="group" aria-roledescription="affiche" aria-label="Glovelier">
+            <picture>
+              <source srcset="assets/images/horaires-fetes/web/horaires-glovelier-480.webp 480w, assets/images/horaires-fetes/web/horaires-glovelier-800.webp 800w, assets/images/horaires-fetes/web/horaires-glovelier.webp 1200w" sizes="(min-width: 768px) 340px, 68vw" type="image/webp">
+              <img src="assets/images/horaires-fetes/web/horaires-glovelier.jpg" width="800" height="1131" class="affiche__img" alt="Horaires de fin d’année, Glovelier, fêtes 2026 – 2027 : jeudi 24 décembre, 6h – 12h30 ; vendredi 25 décembre, 7h – 12h ; samedi 26 décembre, fermé ; dimanche 27 décembre, 7h – 12h ; jeudi 31 décembre, 6h – 12h30 ; vendredi 1er janvier, fermé ; samedi 2 janvier, 7h – 12h ; dimanche 3 janvier, 7h – 12h. La famille Roelli et son personnel vous souhaitent de belles fêtes de fin d’année !" loading="lazy" decoding="async">
+            </picture>
+            <button type="button" class="affiche__agrandir" aria-label="Agrandir l’affiche : Glovelier"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg></button>
+          </figure>
+          </div>
+          <div class="affiches__controles">
+            <button type="button" class="affiches__fleche" data-affiches-prec aria-label="Affiche précédente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="affiches__points">
+            <button type="button" class="affiches__point" data-affiches-point="0" aria-label="Porrentruy" aria-current="true"></button>
+            <button type="button" class="affiches__point" data-affiches-point="1" aria-label="Les Tilleuls" aria-current="false"></button>
+            <button type="button" class="affiches__point" data-affiches-point="2" aria-label="Boncourt" aria-current="false"></button>
+            <button type="button" class="affiches__point" data-affiches-point="3" aria-label="Chevenez" aria-current="false"></button>
+            <button type="button" class="affiches__point" data-affiches-point="4" aria-label="Glovelier" aria-current="false"></button>
+            </div>
+            <button type="button" class="affiches__fleche" data-affiches-suiv aria-label="Affiche suivante"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+
+          <!-- Visionneuse : l'affiche en grand (dialog modal natif : focus
+               gardé dans la fenêtre, Échap, bouton, clic hors de l'affiche). -->
+          <dialog class="visionneuse" data-visionneuse aria-modal="true" aria-label="Horaires de fin d’année">
+            <button type="button" class="visionneuse__fermer" data-visionneuse-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <picture>
+              <source type="image/webp" sizes="(min-width: 768px) 620px, 100vw">
+              <img class="visionneuse__img" alt="" width="800" height="1131">
+            </picture>
+          </dialog>
+        </div>
+        <!-- Tableau détaillé, plié par défaut sous le carrousel (contenu
+             construit par js/horaires-fetes.js, même source que le JSON-LD). -->
+        <details class="fetes__plier">
+          <summary class="fetes__resume"><span data-i18n="fetes.voir_tableau">Voir tous les horaires en tableau</span><svg class="fetes__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="fetes__tableau" data-fetes-tableau></div>
+        </details>
+        <p class="fetes__voeux" data-i18n="fetes.voeux">La famille Roelli et son personnel vous souhaitent de belles fêtes de fin d’année&nbsp;!</p>
       </div>
     </section>
 
@@ -694,7 +1051,8 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js?v=38"></script>
-  <script src="js/main.js?v=38"></script>
+  <script src="js/i18n.js?v=39"></script>
+  <script src="js/horaires-fetes.js?v=39"></script>
+  <script src="js/main.js?v=39"></script>
 </body>
 </html>
