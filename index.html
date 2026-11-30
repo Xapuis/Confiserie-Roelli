@@ -31,7 +31,7 @@
   <meta name="twitter:image" content="{{BASE_URL}}/assets/images/og/og-default.jpg">
   <meta name="twitter:image:alt" content="Intérieur de la Confiserie Roelli à Porrentruy">
   <link rel="preload" href="assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="style.css?v=42">
   <!-- Données structurées (schema.org) : entreprise et 5 magasins.
        Horaires recopiés des tableaux de magasins.html — à modifier ensemble,
        ici, dans magasins.html et dans tilleuls.html (Les Tilleuls).
@@ -752,6 +752,9 @@
       <div class="hero__content">
         <h1 class="hero__title" data-i18n="hero.title">Confiserie Roelli</h1>
         <p class="hero__subtitle" data-i18n="hero.subtitle">Artisans boulangers-pâtissiers depuis 1958 · Porrentruy, Jura</p>
+        <!-- Vœux des fêtes : caché par défaut, affiché par js/horaires-fetes.js
+             jusqu'à la dernière date des fêtes (heure de Zurich). -->
+        <p class="hero__fetes" data-fetes hidden><svg class="hero__fetes-etoile" viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6 0Q6 6 12 6Q6 6 6 12Q6 6 0 6Q6 6 6 0Z"/></svg><span data-i18n="fetes.hero">Bonnes fêtes de fin d’année&nbsp;!</span><svg class="hero__fetes-etoile" viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6 0Q6 6 12 6Q6 6 6 12Q6 6 0 6Q6 6 6 0Z"/></svg></p>
         <div class="hero__ctas">
           <a href="#nos-produits" class="btn btn--primary" data-i18n="hero.cta1">Voir nos produits</a>
           <a href="magasins.html" class="btn btn--outline-white" data-i18n="hero.cta2">Nos magasins</a>
@@ -1105,8 +1108,8 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js?v=41"></script>
-  <script src="js/horaires-fetes.js?v=41"></script>
-  <script src="js/main.js?v=41"></script>
+  <script src="js/i18n.js?v=42"></script>
+  <script src="js/horaires-fetes.js?v=42"></script>
+  <script src="js/main.js?v=42"></script>
 </body>
 </html>

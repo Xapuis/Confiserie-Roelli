@@ -122,6 +122,26 @@ const HORAIRES_FETES = /* DONNÉES */ {
   const blocs = document.querySelectorAll('[data-fetes]');
   blocs.forEach(el => { el.hidden = false; });
 
+  /* La section des fêtes a une hauteur fractionnaire (carrousel, titre,
+     lignes de texte) : tout ce qui la suit serait décalé d'une fraction
+     de pixel, et les photos des magasins seraient redessinées entre deux
+     pixels (légèrement décalées / floues). On arrondit sa hauteur au
+     pixel supérieur par une marge basse de moins d'1 px, recalculée à
+     chaque changement de taille (langue, fenêtre, polices). */
+  const section = document.querySelector('section[data-fetes]');
+  if (section && 'ResizeObserver' in window) {
+    let ajout = 0;
+    new ResizeObserver(() => {
+      const base = section.getBoundingClientRect().height - ajout;
+      /* Valeur exacte, sans arrondi : le navigateur compte en 1/64 de px. */
+      const nouveau = Math.ceil(base - 0.001) - base;
+      if (Math.abs(nouveau - ajout) > 0.0001) {
+        ajout = nouveau;
+        section.style.marginBottom = ajout ? ajout + 'px' : '';
+      }
+    }).observe(section);
+  }
+
   const cible = document.querySelector('[data-fetes-tableau]');   // magasins.html seulement
 
   const echapper = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
