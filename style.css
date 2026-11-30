@@ -2931,11 +2931,9 @@ textarea.form-control { resize: vertical; min-height: 100px; }
    « Fermé » : fond --color-primary-light, texte --color-primary
    (4,88:1, AA). Le tout est [hidden] une fois les fêtes passées. */
 .fetes {
-  padding: 4rem 0 0;
+  /* Marges : celles de .section, comme toutes les sections du site. */
   scroll-margin-top: var(--nav-h);
 }
-
-.fetes__title { margin-bottom: 2rem; }
 
 .fetes__plier { margin-top: 0.5rem; }
 
@@ -3082,7 +3080,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 
 /* Écran large : tableau */
 @media (min-width: 768px) {
-  .fetes { padding-top: 4.5rem; }
   .fetes-cartes { display: none; }
 
   .fetes-table {
@@ -3284,9 +3281,14 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   margin: 0 auto 1.75rem;
 }
 
+/* La scène déborde de 1,25rem en haut et 3rem en bas pour que l'ombre
+   des cartes ne soit pas coupée (overflow/mask), mais les marges
+   négatives annulent ce débord : dans la mise en page, la scène ne
+   prend que la hauteur de la carte. */
 .affiches__scene {
   position: relative;
-  height: calc(var(--w) * 1.4145 + 3rem);
+  height: calc(var(--w) * 1.4145 + 4.25rem);
+  margin: -1.25rem 0 -3rem;
   overflow: hidden;
   touch-action: pan-y;
 }
@@ -3296,7 +3298,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
      js/horaires-fetes.js (repos) et animés par lui (trajet « baraja »,
      transform et opacity seulement). Sans script : centrée. */
   position: absolute;
-  top: 1.5rem;
+  top: 1.25rem;
   left: 50%;
   width: var(--w);
   margin: 0;
@@ -3352,11 +3354,13 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 .affiche__agrandir:focus-visible { outline-width: 3px; outline-offset: 3px; }
 
 .affiches__controles {
+  position: relative;   /* au-dessus du débord de la scène (clics) */
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
 
 .affiches__fleche {
