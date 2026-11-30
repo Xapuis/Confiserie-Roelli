@@ -7,6 +7,7 @@ Tout est fabriqué dans notre laboratoire aux Roches-de-Mars, à la sortie de Po
 ## Pages principales
 
 - [Accueil]({{BASE_URL}}/) : présentation, Bar à Croissants, actualités, magasins
+- [Bûches de Noël 2026]({{BASE_URL}}/buches-noel.html) : catalogue de Noël 2026, sept bûches et vacherins avec formats, prix et composition ; commande par téléphone, en magasin ou par le formulaire de contact
 - [Pâtisserie]({{BASE_URL}}/patisserie.html) : tartes, tourtes, mousses et entremets ; gâteaux d'anniversaire sur commande
 - [Boulangerie]({{BASE_URL}}/boulangerie.html) : pains blancs et pains spéciaux, tresse au beurre, viennoiseries
 - [Confiserie]({{BASE_URL}}/confiserie.html) : pralinés, truffes et chocolats faits main ; vitrines de Saint-Valentin, Pâques, Fête des Mères et Noël
@@ -34,6 +35,19 @@ Tout est fabriqué dans notre laboratoire aux Roches-de-Mars, à la sortie de Po
 - Le seul restaurant de la maison : cuisine maison et service à table.
 - Menu du jour à 20 CHF (entrée, plat et dessert), cuisine chaude servie le midi du lundi au vendredi.
 - À l'emporter : appeler avant 10h30, le menu complet est prêt à midi.
+
+## Bûches de Noël 2026
+
+Catalogue détaillé (composition, allergènes) : {{BASE_URL}}/buches-noel.html — commande par téléphone dans l’un des magasins, en magasin ou avec le formulaire de contact ; retrait dans le magasin de votre choix.
+
+- Nuance Ivoire : 4 à 6 personnes CHF 34.–
+- Marrons & Cassis : 4 à 5 pers. • 15 cm CHF 32.– ; 6 à 8 pers. • 24 cm CHF 48.–
+- New Jersey : 4 à 5 pers. • 15 cm CHF 32.– ; 6 à 8 pers. • 24 cm CHF 48.–
+- Bûche roulée gourmande : 4 à 5 pers. • 15 cm CHF 32.– ; 6 à 8 pers. • 24 cm CHF 48.–
+- Bûche Saint-Honoré : 4 personnes CHF 24.– ; 6 personnes CHF 36.– ; 8 personnes CHF 48.–
+- Bûche crème au beurre : 4 personnes CHF 20.– ; 6 personnes CHF 30.– ; 8 personnes CHF 40.– — uniquement sur commande, commandes jusqu’au 22 décembre 2026
+- Bûche vacherin vanille-fraise : 4 à 5 pers. • 15 cm CHF 32.– ; 6 à 8 pers. • 24 cm CHF 48.– — bûche glacée
+- Vacherins : 4 personnes CHF 24.– ; 6 personnes CHF 36.– ; 8 personnes CHF 48.– ; 10 personnes CHF 60.– ; 12 personnes CHF 72.– — glace ou sorbet au choix, deux parfums maximum
 
 ## Spécialités
 

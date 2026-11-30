@@ -429,7 +429,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const aujourdhui = dateDuJour();
     form.elements.date.min = aujourdhui;
 
-    /* contact.html?type=gateau (chocolats, traiteur, autre) : les boutons
+    /* contact.html?type=gateau (chocolats, traiteur, buche, autre) : les boutons
        de commande des pages produits arrivent avec le bon type choisi. */
     const typeDemande = new URLSearchParams(location.search).get('type');
     const optionType  = typeDemande && [...form.elements.type.options]

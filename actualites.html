@@ -31,7 +31,7 @@
   <meta name="twitter:image" content="{{BASE_URL}}/assets/images/og/og-default.jpg">
   <meta name="twitter:image:alt" content="Intérieur de la Confiserie Roelli à Porrentruy">
   <link rel="preload" href="assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=42">
+  <link rel="stylesheet" href="style.css?v=43">
 </head>
 <body>
 
@@ -147,8 +147,40 @@
     <section class="actus-page" aria-label="Liste des actualités">
       <div class="container">
 
-        <!-- À la une -->
-        <article class="actu actu--lead actu--fete js-reveal" id="saint-martin">
+        <!-- À la une : Bûches de Noël 2026 -->
+        <article class="actu actu--lead actu--buches js-reveal" id="buches-noel">
+          <figure class="actu__figure">
+            <div class="actu__frame">
+              <a href="buches-noel.html" tabindex="-1" aria-hidden="true">
+                <picture>
+                  <source srcset="assets/images/buches/web/buches-noel-2026-480.webp 480w, assets/images/buches/web/buches-noel-2026-800.webp 800w, assets/images/buches/web/buches-noel-2026.webp 1600w" sizes="(max-width: 1239px) 94vw, 1152px" type="image/webp">
+                  <img src="assets/images/buches/web/buches-noel-2026.jpg" alt="" class="actu__img" width="1600" height="744" loading="lazy">
+                </picture>
+              </a>
+            </div>
+          </figure>
+          <div class="actu__body">
+            <p class="actu__flag" data-i18n="actus.lead">À la une</p>
+            <p class="actu__meta">
+              <span class="actu__cat" data-i18n="buches.kicker">Noël 2026</span>
+            </p>
+            <h2 class="actu__title" data-i18n="actu5.title">Bûches de Noël 2026</h2>
+            <p class="actu__text" data-i18n="actu5.body">Le catalogue de Noël 2026 est en ligne : nos sept bûches et nos vacherins, avec leurs formats, leurs prix et leur composition. Commandes par téléphone, en magasin ou avec le formulaire de contact.</p>
+            <a href="buches-noel.html" class="actu__cta">
+              <span data-i18n="actu.link_buches">Voir les bûches</span>
+              <svg class="actu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="18" y2="12"/><polyline points="12,6 18,12 12,18"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <div class="actu-divider" role="presentation">
+          <span class="actu-divider__rule" aria-hidden="true"></span>
+          <span class="actu-divider__mark" aria-hidden="true"></span>
+          <span class="actu-divider__rule" aria-hidden="true"></span>
+        </div>
+
+        <!-- Saint-Martin (n'est plus à la une) -->
+        <article class="actu actu--sm actu--fete js-reveal" id="saint-martin">
           <figure class="actu__figure">
             <div class="actu__frame">
               <picture>
@@ -159,7 +191,6 @@
             </div>
           </figure>
           <div class="actu__body">
-            <p class="actu__flag" data-i18n="actus.lead">À la une</p>
             <p class="actu__meta">
               <span class="actu__cat" data-i18n="actu4.cat">Saint-Martin</span>
               <span class="actu__sep" aria-hidden="true"></span>
@@ -170,7 +201,7 @@
               <li><span class="fete-dates__name" data-i18n="actu4.cat">Saint-Martin</span> <span data-i18n="actu4.dates_sm">du 13 au 16 novembre</span></li>
               <li><span class="fete-dates__name">Revira</span> <span data-i18n="actu4.dates_revira">les 20, 21 et 22 novembre</span></li>
             </ul>
-            <p class="actu__text actu__text--lead" data-i18n="actu4.intro">Pour la Saint-Martin, place à la grande spécialité de la maison : le gâteau à la crème, le « Totché ». Spécialité traditionnelle d'Ajoie, il se savoure tout particulièrement pendant ces jours de fête.</p>
+            <p class="actu__text" data-i18n="actu4.intro">Pour la Saint-Martin, place à la grande spécialité de la maison : le gâteau à la crème, le « Totché ». Spécialité traditionnelle d'Ajoie, il se savoure tout particulièrement pendant ces jours de fête.</p>
             <p class="actu__text" data-i18n="actu4.body">Nous le préparons en trois versions : le classique à la crème, doré et fondant ; aux lardons, pour les amateurs de saveurs plus franches ; et à la Tête de Moine, pour une note bien jurassienne. Retrouvez-les dans tous nos magasins.</p>
             <a href="magasins.html" class="actu__cta">
               <span data-i18n="actu.link_magasins">Trouver un magasin</span>
@@ -255,7 +286,7 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js?v=42"></script>
-  <script src="js/main.js?v=42"></script>
+  <script src="js/i18n.js?v=43"></script>
+  <script src="js/main.js?v=43"></script>
 </body>
 </html>

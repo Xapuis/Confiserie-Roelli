@@ -2,11 +2,13 @@
 # ----------------------------------------------------------------------------
 #  build-deploy.sh — prépare le dossier deploy/ à envoyer sur Infomaniak
 #
-#  Copie uniquement ce que le site utilise réellement : les 11 pages, le CSS,
+#  Copie uniquement ce que le site utilise réellement : les 12 pages, le CSS,
 #  le JS, le .htaccess, robots.txt, sitemap.xml, les favicons, et chaque
 #  fichier de assets/ référencé par une page, le CSS ou le JS (src, href,
 #  srcset, poster, url(...), et les adresses {{BASE_URL}}/… des balises
-#  de partage et des données structurées).
+#  de partage et des données structurées). Le catalogue PDF téléchargeable
+#  (assets/docs/…Web_A4.pdf) est copié car buches-noel.html le lie ; le PDF
+#  haute définition et les originaux des bûches ne le sont jamais.
 #  Les originaux, maquettes et outils de développement restent dehors.
 #
 #  Dans les copies, {{BASE_URL}} est remplacé par l'adresse ci-dessous
@@ -36,7 +38,7 @@ import datetime, html, os, re, shutil, sys
 
 BASE_URL = os.environ["BASE_URL"].rstrip("/")
 TODAY = datetime.date.today().isoformat()
-PAGES = ["index", "patisserie", "boulangerie", "confiserie", "magasins",
+PAGES = ["index", "buches-noel", "patisserie", "boulangerie", "confiserie", "magasins",
          "histoire", "tilleuls", "contact", "actualites", "404",
          "mentions-legales"]
 ALWAYS = [".htaccess", "favicon.ico", "style.css", "js/i18n.js", "js/main.js",
@@ -198,6 +200,16 @@ for js in ("js/main.js", "js/i18n.js"):
             add(m.group(1))
 
 files = sorted(refs | set(ALWAYS))
+
+# Jamais en ligne : le catalogue PDF haute définition (32 Mo, source des
+# images) et les originaux extraits des bûches. Le PDF téléchargeable est
+# Catalogue_Noel_Roelli_2026_Web_A4.pdf, copié car buches-noel.html le lie.
+interdits = [f for f in files if f == "assets/docs/Catalogue_Buches_Noel_Roelli_2026.pdf"
+             or re.match(r"assets/images/buches/[^/]+$", f)]
+if interdits:
+    print("ERREUR — fichiers qui ne doivent pas être publiés :", *interdits, sep="\n  ")
+    sys.exit(1)
+
 missing = [f for f in files if not os.path.isfile(f)]
 if missing:
     print("ERREUR — fichiers référencés introuvables :", *missing, sep="\n  ")

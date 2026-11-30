@@ -43,6 +43,13 @@ assets/images/Fotos/Actualité/
 # Carteles de horarios de fiestas: originales PNG (se publican las versiones de web/)
 assets/images/horaires-fetes/*.png
 
+# Bûches de Noël: originales extraídos del catálogo (se publican las versiones de web/)
+assets/images/buches/*.png
+assets/images/buches/*.jpg
+# Catálogo de alta resolución (32 MB): solo fuente de las imágenes, no se publica.
+# El PDF descargable es Catalogue_Noel_Roelli_2026_Web_A4.pdf (sí va a deploy/).
+assets/docs/Catalogue_Buches_Noel_Roelli_2026.pdf
+
 # Solo conservar las versiones web optimizadas
 !assets/images/**/web/
 !assets/images/**/web/**

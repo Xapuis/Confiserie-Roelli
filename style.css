@@ -4586,3 +4586,655 @@ html:has(.visionneuse[open]) { overflow: hidden; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ══ Page « Bûches de Noël 2026 » (buches-noel.html) ══════════════
+   Reprend l'esthétique du catalogue : fond crème #FAF4E8 (celui des
+   photos et de la couverture), titres en Playfair, filets dorés fins,
+   « Noël 2026 » en italique. Textes en brun #8B5E3C (5,1:1 sur le
+   crème, AA) ; le doré ne sert qu'aux filets décoratifs.           */
+.buches {
+  --buches-creme: #FAF4E8;
+  --buches-brun: #8B5E3C;
+  --buches-filet: rgba(176, 141, 87, 0.55);
+  background: var(--buches-creme);
+}
+
+/* Fiches */
+.buches-liste { padding: 1.5rem 0 1rem; }
+
+.buche {
+  padding: 2.5rem 0 2rem;
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+.buche__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--buches-filet);
+}
+
+.buche__nom {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4.4vw, 2.75rem);
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.buche__prix {
+  border-collapse: collapse;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.buche__prix th {
+  font-weight: 400;
+  text-align: left;
+  padding: 0.15rem 2rem 0.15rem 0;
+  white-space: nowrap;
+}
+
+.buche__prix td {
+  text-align: right;
+  white-space: nowrap;
+  font-size: 1.15rem;
+  padding: 0.15rem 0;
+}
+
+.buche__corps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.buche__photo { margin: 0; }
+
+.buche__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.buche__note {
+  margin-top: 0.6rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.buche__soustitre {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.45rem;
+  color: var(--color-text);
+  margin-bottom: 1.1rem;
+}
+
+.buche__coupe {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.buche__coupe-img {
+  display: block;
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+}
+
+.buche__couches {
+  display: grid;
+  gap: 0.7rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.buche__couches li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.buche__couches li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 0.6rem;
+  height: 1px;
+  background: var(--color-accent-gold);
+}
+
+.buche__couches--composition { gap: 1rem; font-size: 1.05rem; }
+
+.buche__couche-detail { display: block; }
+
+.buche__commande { margin-bottom: 1.5rem; }
+
+.buche__commande-titre {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--buches-brun);
+}
+
+.buche__commande-date {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--buches-brun);
+}
+
+.buche__type {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--buches-brun);
+  margin-bottom: 0.4rem;
+}
+
+.buche__allergenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--buches-filet);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.buche__allergenes-titre {
+  flex: none;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--buches-brun);
+}
+
+/* Photos plus hautes que larges (Marrons & Cassis, New Jersey,
+   Saint-Honoré, crème au beurre, vacherin) : en deux colonnes, jamais plus
+   hautes que les photos larges (2/3 de la largeur de la colonne, unités
+   de conteneur), photo entière centrée ; la légende sort du calcul de
+   hauteur pour que le texte se centre sur la photo seule.
+   En mobile : jamais plus haute que 70 % de l'écran. */
+.buche__photo--haute { container-type: inline-size; }
+.buche__photo--haute picture { display: block; }
+/* Mobile : pleine largeur, hauteur réservée dès avant le chargement
+   (width/height de l'image) ; garde-fou à 70 % de l'écran. */
+.buche__photo--haute .buche__img {
+  max-height: 70vh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+.buche__photo--haute .buche__note { text-align: center; }
+
+@media (min-width: 900px) {
+  .buche__photo--haute { position: relative; }
+  /* Hauteur fixée (2/3 de la colonne) et largeur déduite des attributs
+     width/height : l'espace est réservé avant le chargement de l'image,
+     la page ne grandit pas pendant un défilement vers une ancre. */
+  .buche__photo--haute .buche__img {
+    width: auto;
+    height: calc(100cqw * 2 / 3);
+    max-width: 100%;
+    max-height: none;
+  }
+  .buche__photo--haute .buche__note {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+  }
+  /* place de la légende (≈ 31 px) + même écart que les fiches à photo large */
+  .buche:has(.buche__photo--haute) .buche__corps { margin-bottom: 3.7rem; }
+}
+
+.buches__sep {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0;
+}
+
+.buches__sep span {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--color-accent-gold);
+}
+
+@media (min-width: 900px) {
+  .buche__corps {
+    grid-template-columns: 7fr 5fr;
+    gap: 3.5rem;
+  }
+  /* Une fiche sur deux : photo à droite */
+  .buche:nth-of-type(even) .buche__photo  { grid-column: 2; grid-row: 1; }
+  .buche:nth-of-type(even) .buche__detail { grid-column: 1; grid-row: 1; }
+  .buche:nth-of-type(even) .buche__corps  { grid-template-columns: 5fr 7fr; }
+}
+
+/* Vacherins */
+.vacherins { padding: 1.5rem 0 3rem; scroll-margin-top: var(--nav-h); }
+
+.vacherins__carte {
+  padding: 2.5rem 0 0;
+  border-top: 1px solid var(--buches-filet);
+}
+
+.vacherins__carte > .buche__nom { margin-bottom: 1.75rem; }
+
+.vacherins__grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+}
+
+.vacherins__grille { --ligne: 2.4rem; }
+
+.vacherins__titre {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--color-text);
+  margin-bottom: 0.9rem;
+}
+
+/* Toutes les rangées, à gauche comme à droite, font --ligne de haut. */
+.vacherins__prix,
+.vacherins__lignes,
+.vacherins__max,
+.vacherins__parfums {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: var(--ligne);
+  color: var(--color-text);
+}
+
+.vacherins__prix {
+  width: 100%;
+  max-width: 20rem;
+  border-collapse: collapse;
+}
+
+.vacherins__prix th,
+.vacherins__prix td {
+  height: var(--ligne);
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.vacherins__prix th { font-weight: 400; text-align: left; }
+.vacherins__prix td { text-align: right; }
+
+.vacherins__max {
+  font-style: italic;
+  color: var(--buches-brun);
+}
+
+/* Parfums : deux colonnes dans l'ordre du catalogue (6 à gauche, 5 à droite). */
+.vacherins__parfums {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(6, var(--ligne));
+  column-gap: 2rem;
+  justify-content: start;
+}
+
+@media (max-width: 767px) {
+  .vacherins__col + .vacherins__col { margin-top: 0.5rem; }
+}
+
+@media (min-width: 768px) {
+  .vacherins__grille { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3.5rem; }
+}
+
+/* Commander */
+.buches-cmd {
+  padding: 4rem 0 5rem;
+  text-align: center;
+  border-top: 1px solid var(--buches-filet);
+  scroll-margin-top: var(--nav-h);
+}
+
+.buches-cmd__texte {
+  max-width: 36rem;
+  margin: 0 auto 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.buches-cmd__retrait {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--buches-brun);
+  margin-bottom: 2rem;
+}
+
+.buches-cmd__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 2.75rem;
+}
+
+.buches-cmd__tels-titre {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--buches-brun);
+  margin-bottom: 0.9rem;
+}
+
+.buches-cmd__liste {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.buches-cmd__liste li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 0.6rem;
+}
+
+.buches-cmd__mag { font-family: var(--font-serif); }
+
+.buches-cmd__tel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.buches-cmd__tel:hover { color: var(--color-primary-dark); }
+
+@media (min-width: 768px) {
+  .buches-cmd__liste {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .buches-cmd__liste li { flex-direction: column; gap: 0; }
+}
+
+/* ── Bandeau « Bûches de Noël 2026 » : bloc de la page d'accueil (sous le
+   hero, retiré à la main après Noël) ET en-tête de buches-noel.html —
+   mêmes classes, même mise en page. Fond #F9EBDC = fond des vignettes
+   (photos ramenées au même crème, bords fondus) : aucune vignette ne forme
+   de rectangle. Compact : tient en entier dans 1440×900 (grille limitée à
+   960 px). 4 + 3 centrées dès 768 px, 2 colonnes en mobile. */
+.buches-bandeau {
+  --buches-bandeau-fond: #F9EBDC;
+  position: relative;
+  overflow: hidden;
+  background: var(--buches-bandeau-fond);
+  border-bottom: 1px solid rgba(176, 141, 87, 0.45);
+  padding: 1.75rem 0 2rem;
+  text-align: center;
+}
+
+.buches-bandeau__annee {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.6rem, 3.6vw, 2.2rem);   /* ≥ 25,6 px : « grand texte » */
+  line-height: 1.15;
+  /* Doré du logo (#D4AC0D, même teinte 47,9° et saturation) assombri juste
+     assez : 3,02:1 sur #F9EBDC — suffisant (AA) pour un texte ≥ 24 px. */
+  color: #A4850A;
+  margin-bottom: 0.1rem;
+}
+
+.buches-bandeau__titre {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+}
+
+/* Accueil : le titre mène au catalogue — lien discret, pas un bouton. */
+.buches-bandeau__titre-lien {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.buches-bandeau__titre-lien:hover {
+  color: var(--color-primary);
+  text-decoration-color: var(--color-accent-gold);
+}
+
+.buches-bandeau__titre-lien:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 2px;
+  text-decoration-color: var(--color-accent-gold);
+}
+
+.buches-bandeau__texte {
+  max-width: 36rem;
+  margin: 0 auto 1.25rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.buches-bandeau__cta { margin-top: 1.5rem; }
+
+/* Catalogue : liens texte sous la grille (pas de boutons) */
+.buches-bandeau__liens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 0.6rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.buches-bandeau__liens a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s ease;
+}
+
+.buches-bandeau__liens a:hover { color: var(--color-primary); }
+
+.buches-bandeau__liens a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.buches-bandeau__sep { color: var(--color-accent-gold); }
+
+/* Décor de Noël (SVG en ligne, aria-hidden) : branche de sapin en trait
+   doré fin, boules et étoiles, dans l'espace libre à gauche et à droite
+   de la grille (jamais par-dessus). Affiché à partir de 1280 px ; en
+   dessous il n'y a pas la place. Étoiles qui scintillent doucement, sauf
+   avec « réduire les animations ». */
+.buches-bandeau > .container { position: relative; z-index: 1; }
+
+.buches-deco {
+  display: none;
+  position: absolute;
+  top: 1rem;
+  width: min(230px, calc((100% - 960px) / 2 - 2.25rem));   /* ≥ 24 px de la grille */
+  height: auto;
+  pointer-events: none;
+}
+
+.buches-deco--gauche { left: 0.75rem; }
+.buches-deco--droite { right: 0.75rem; transform: scaleX(-1); }
+
+.buches-deco__trait path {
+  fill: none;
+  stroke: var(--color-accent-gold);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+.buches-deco__plein { fill: var(--color-accent-gold); }
+.buches-deco__fil { fill: none; stroke: var(--color-accent-gold); stroke-width: 0.8; }
+.buches-deco__boule { fill: rgba(212, 172, 13, 0.12); stroke: var(--color-accent-gold); stroke-width: 1.1; }
+.buches-deco__reflet { fill: none; stroke: var(--color-accent-gold); stroke-width: 0.8; opacity: 0.7; }
+
+.buches-deco__etoile {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: buches-scintille 4.2s ease-in-out infinite;
+}
+
+.buches-deco__etoile:nth-of-type(2) { animation-delay: -1.1s; }
+.buches-deco__etoile:nth-of-type(3) { animation-delay: -2.3s; }
+.buches-deco__etoile:nth-of-type(4) { animation-delay: -0.6s; }
+.buches-deco__etoile:nth-of-type(5) { animation-delay: -3.2s; }
+.buches-deco__etoile:nth-of-type(6) { animation-delay: -1.8s; }
+
+@keyframes buches-scintille {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50%      { opacity: 1;    transform: scale(1.1); }
+}
+
+@media (min-width: 1280px) {
+  .buches-deco { display: block; }
+}
+
+.buches-grille {
+  --gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem var(--gap);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.buches-grille__item { width: calc((100% - var(--gap)) / 2); }
+
+.buches-grille__carte {
+  display: block;
+  border-radius: var(--radius-md);
+  background: var(--buches-bandeau-fond);
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.buches-grille__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.buches-grille__nom {
+  display: block;
+  padding: 0.3rem 0.4rem 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--color-text);
+  transition: color 0.2s;
+}
+
+.buches-grille__carte:hover,
+.buches-grille__carte:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -16px rgba(93, 64, 55, 0.35);
+}
+
+.buches-grille__carte:hover .buches-grille__nom,
+.buches-grille__carte:focus-visible .buches-grille__nom { color: var(--color-primary-dark); }
+
+.buches-grille__carte:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .buches-bandeau { padding: 2.25rem 0 2.5rem; }
+  .buches-grille { --gap: 1.5rem; row-gap: 1rem; }
+  .buches-grille__item { width: calc((100% - 3 * var(--gap)) / 4); }
+  .buches-grille__nom { font-size: 1.08rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buches-deco__etoile { animation: none; opacity: 0.8; }
+  .buches-bandeau__liens a,
+  .buches-bandeau__titre-lien,
+  .buches-grille__carte,
+  .buches-grille__nom { transition: none; }
+  .buches-grille__carte:hover,
+  .buches-grille__carte:focus-visible { transform: none; }
+}
+
+/* Article « Bûches de Noël » de la page Actualités : la couverture est
+   très large, l'image passe au-dessus du texte et garde ses proportions. */
+.actu--buches .actu__frame { background: #FAF4E8; }
+.actu--buches .actu__img { aspect-ratio: auto; object-fit: contain; }
+
+@media (min-width: 769px) {
+  .actu--buches { grid-template-columns: 1fr; }
+  .actu--buches .actu__img { aspect-ratio: auto; }
+  .actu--buches .actu__body { max-width: 44rem; }
+}
+
+/* ══ Écrans tactiles (≤ 1024 px) : cibles d'au moins 44 px ═══════
+   Contrôle mobile/tablette de décembre 2026. Le desktop ne change pas. */
+@media (max-width: 1024px) {
+  .btn,
+  .form-control { min-height: 44px; }
+
+  /* « Lire la suite → » : zone de tap agrandie vers le haut, le filet
+     reste collé au texte et la mise en page ne bouge pas. */
+  .actu__cta {
+    padding-top: 1.15rem;
+    margin-top: calc(var(--actu-sp-xs) - 1.15rem);
+  }
+
+  .buches-bandeau__liens a { min-height: 44px; }
+
+  .affiche__agrandir { width: 44px; height: 44px; }
+
+  /* Puces du carrousel : 44 px dès que la place le permet (≥ 375 px),
+     jamais moins de 32 px ; les flèches et le glissement restent à 44 px. */
+  .affiches__point { width: 44px; flex: 0 1 auto; min-width: 32px; }
+  .affiches__points { flex: 0 1 auto; min-width: 0; }
+  .affiches__fleche { flex: none; }
+}
