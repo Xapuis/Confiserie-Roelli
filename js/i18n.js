@@ -300,7 +300,7 @@ const translations = {
     /* ── Contenu ajouté : cartes, laboratoire, métiers, Tea-room ── */
     'tilleuls.trouver':      'Nous trouver',
     'tilleuls.menu_title':   'Menu de la semaine',
-    'tilleuls.menu_dates':   'du 30 novembre au 4 décembre 2026',
+    'tilleuls.menu_dates':   'du 7 au 11 décembre 2026',
     'day.lundi':             'Lundi',
     'day.mardi':             'Mardi',
     'day.mercredi':          'Mercredi',
@@ -763,7 +763,7 @@ const translations = {
     /* ── Contenu ajouté : cartes, laboratoire, métiers, Tea-room ── */
     'tilleuls.trouver':      'So finden Sie uns',
     'tilleuls.menu_title':   'Wochenmenü',
-    'tilleuls.menu_dates':   'vom 30. November bis 4. Dezember 2026',
+    'tilleuls.menu_dates':   'vom 7. bis 11. Dezember 2026',
     'day.lundi':             'Montag',
     'day.mardi':             'Dienstag',
     'day.mercredi':          'Mittwoch',
@@ -1226,7 +1226,7 @@ const translations = {
     /* ── Contenu ajouté : cartes, laboratoire, métiers, Tea-room ── */
     'tilleuls.trouver':      'Find us',
     'tilleuls.menu_title':   'This week\'s menu',
-    'tilleuls.menu_dates':   'from 30 November to 4 December 2026',
+    'tilleuls.menu_dates':   'from 7 to 11 December 2026',
     'day.lundi':             'Monday',
     'day.mardi':             'Tuesday',
     'day.mercredi':          'Wednesday',
@@ -1689,7 +1689,7 @@ const translations = {
     /* ── Contenu ajouté : cartes, laboratoire, métiers, Tea-room ── */
     'tilleuls.trouver':      'Dove trovarci',
     'tilleuls.menu_title':   'Menù della settimana',
-    'tilleuls.menu_dates':   'dal 30 novembre al 4 dicembre 2026',
+    'tilleuls.menu_dates':   'dal 7 all\'11 dicembre 2026',
     'day.lundi':             'Lunedì',
     'day.mardi':             'Martedì',
     'day.mercredi':          'Mercoledì',

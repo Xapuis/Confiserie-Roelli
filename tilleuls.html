@@ -31,7 +31,7 @@
   <meta name="twitter:image" content="{{BASE_URL}}/assets/images/og/og-tilleuls.jpg">
   <meta name="twitter:image:alt" content="Le Tea-room Les Tilleuls à Porrentruy">
   <link rel="preload" href="assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=43">
+  <link rel="stylesheet" href="style.css?v=44">
   <!-- Données structurées (schema.org) : le Tea-room Les Tilleuls.
        Même fiche (@id) que dans index.html et magasins.html — horaires à
        modifier ensemble ; build-deploy.sh vérifie qu'ils concordent.
@@ -309,11 +309,11 @@
          jour, main.js cache le menu et affiche .menu-expired-msg. À changer
          avec les dates du menu ; build-deploy.sh vérifie qu'il correspond
          à la date du vendredi dans la barre des jours. -->
-    <section class="section tr-menu" id="menu" aria-labelledby="menu-title" data-menu-fin="2026-12-04">
+    <section class="section tr-menu" id="menu" aria-labelledby="menu-title" data-menu-fin="2026-12-11">
       <div class="container" data-tabs="day">
         <div class="tr-menu__head">
           <div>
-            <span class="tr-menu__week" data-i18n="tilleuls.menu_dates">du 30 novembre au 4 décembre 2026</span>
+            <span class="tr-menu__week" data-i18n="tilleuls.menu_dates">du 7 au 11 décembre 2026</span>
             <h2 class="tr-menu__title" id="menu-title" data-i18n="tilleuls.menu_title">Menu de la semaine</h2>
           </div>
           <div class="tr-menu__price">
@@ -325,44 +325,44 @@
         <div class="daybar" role="tablist" aria-label="Jours de la semaine">
           <button class="daybar__day is-active" role="tab" aria-selected="true" aria-controls="jour-0" data-day="0" data-weekday="lundi">
             <span class="daybar__today" data-i18n="tilleuls.today">Aujourd'hui</span>
-            <span class="daybar__name" data-i18n="day.lundi">Lundi</span><span class="daybar__date">30 nov.</span></button>
+            <span class="daybar__name" data-i18n="day.lundi">Lundi</span><span class="daybar__date">7 déc.</span></button>
           <button class="daybar__day" role="tab" aria-selected="false" aria-controls="jour-1" data-day="1" data-weekday="mardi">
             <span class="daybar__today" data-i18n="tilleuls.today">Aujourd'hui</span>
-            <span class="daybar__name" data-i18n="day.mardi">Mardi</span><span class="daybar__date">1 déc.</span></button>
+            <span class="daybar__name" data-i18n="day.mardi">Mardi</span><span class="daybar__date">8 déc.</span></button>
           <button class="daybar__day" role="tab" aria-selected="false" aria-controls="jour-2" data-day="2" data-weekday="mercredi">
             <span class="daybar__today" data-i18n="tilleuls.today">Aujourd'hui</span>
-            <span class="daybar__name" data-i18n="day.mercredi">Mercredi</span><span class="daybar__date">2 déc.</span></button>
+            <span class="daybar__name" data-i18n="day.mercredi">Mercredi</span><span class="daybar__date">9 déc.</span></button>
           <button class="daybar__day" role="tab" aria-selected="false" aria-controls="jour-3" data-day="3" data-weekday="jeudi">
             <span class="daybar__today" data-i18n="tilleuls.today">Aujourd'hui</span>
-            <span class="daybar__name" data-i18n="day.jeudi">Jeudi</span><span class="daybar__date">3 déc.</span></button>
+            <span class="daybar__name" data-i18n="day.jeudi">Jeudi</span><span class="daybar__date">10 déc.</span></button>
           <button class="daybar__day" role="tab" aria-selected="false" aria-controls="jour-4" data-day="4" data-weekday="vendredi">
             <span class="daybar__today" data-i18n="tilleuls.today">Aujourd'hui</span>
-            <span class="daybar__name" data-i18n="day.vendredi">Vendredi</span><span class="daybar__date">4 déc.</span></button>
+            <span class="daybar__name" data-i18n="day.vendredi">Vendredi</span><span class="daybar__date">11 déc.</span></button>
         </div>
 
         <div class="tr-panels">
           <div class="tr-panel is-active" id="jour-0" role="tabpanel" data-day="0">
             <div class="tr-panel__cell">
               <span class="tr-panel__label" data-i18n="menu.entree">Entrée</span>
-              <p class="tr-panel__dish">Pâté en croûte et salade de pommes de terre</p>
+              <p class="tr-panel__dish">Pâté en croûte et crudités</p>
             </div>
             <div class="tr-panel__cell tr-panel__cell--mid">
               <span class="tr-panel__label" data-i18n="menu.plat">Plat</span>
-              <p class="tr-panel__dish">Spaghetti bolognaise</p>
+              <p class="tr-panel__dish">Lasagne bolognaise, velouté de tomate aux poivrons, courgettes</p>
             </div>
             <div class="tr-panel__cell">
               <span class="tr-panel__label" data-i18n="menu.dessert">Dessert</span>
-              <p class="tr-panel__dish">Tarte aux pommes</p>
+              <p class="tr-panel__dish">Crème aux œufs</p>
             </div>
           </div>
           <div class="tr-panel" id="jour-1" role="tabpanel" data-day="1" hidden>
             <div class="tr-panel__cell">
               <span class="tr-panel__label" data-i18n="menu.entree">Entrée</span>
-              <p class="tr-panel__dish">Salade mêlée</p>
+              <p class="tr-panel__dish">Salade mêlée ou velouté de potiron</p>
             </div>
             <div class="tr-panel__cell tr-panel__cell--mid">
               <span class="tr-panel__label" data-i18n="menu.plat">Plat</span>
-              <p class="tr-panel__dish">Bœuf bourguignon, écrasé de pommes de terre, petits légumes poêlés</p>
+              <p class="tr-panel__dish">Jambon à l'os grillé, frites maison, gratin de chou-fleur</p>
             </div>
             <div class="tr-panel__cell">
               <span class="tr-panel__label" data-i18n="menu.dessert">Dessert</span>
@@ -372,29 +372,29 @@
           <div class="tr-panel" id="jour-2" role="tabpanel" data-day="2" hidden>
             <div class="tr-panel__cell">
               <span class="tr-panel__label" data-i18n="menu.entree">Entrée</span>
-              <p class="tr-panel__dish">Soupe paysanne</p>
+              <p class="tr-panel__dish">Salade océane</p>
             </div>
             <div class="tr-panel__cell tr-panel__cell--mid">
               <span class="tr-panel__label" data-i18n="menu.plat">Plat</span>
-              <p class="tr-panel__dish">Cuisse de canard braisée aux champignons, riz aux courgettes</p>
+              <p class="tr-panel__dish">Rosbif rôti basse température, sauce chasseur, spätzlis maison</p>
             </div>
             <div class="tr-panel__cell">
               <span class="tr-panel__label" data-i18n="menu.dessert">Dessert</span>
-              <p class="tr-panel__dish">Crème brûlée</p>
+              <p class="tr-panel__dish">Soleil d'Hawaï</p>
             </div>
           </div>
           <div class="tr-panel" id="jour-3" role="tabpanel" data-day="3" hidden>
             <div class="tr-panel__cell">
               <span class="tr-panel__label" data-i18n="menu.entree">Entrée</span>
-              <p class="tr-panel__dish">Quiche jurassienne</p>
+              <p class="tr-panel__dish">Petite charcuterie italienne</p>
             </div>
             <div class="tr-panel__cell tr-panel__cell--mid">
               <span class="tr-panel__label" data-i18n="menu.plat">Plat</span>
-              <p class="tr-panel__dish">Poulet cocotte grand-mère, pommes fondantes, choux de Bruxelles aux oignons</p>
+              <p class="tr-panel__dish">Suprême de poulet forestier, pommes sautées, poêlée de petits légumes</p>
             </div>
             <div class="tr-panel__cell">
               <span class="tr-panel__label" data-i18n="menu.dessert">Dessert</span>
-              <p class="tr-panel__dish">Tiramisu maison</p>
+              <p class="tr-panel__dish">Mousse au chocolat</p>
             </div>
           </div>
           <div class="tr-panel" id="jour-4" role="tabpanel" data-day="4" hidden>
@@ -404,11 +404,11 @@
             </div>
             <div class="tr-panel__cell tr-panel__cell--mid">
               <span class="tr-panel__label" data-i18n="menu.plat">Plat</span>
-              <p class="tr-panel__dish">Entrecôte rôtie à basse température, sauce au poivre et au cognac, pommes frites maison, fagotin de haricots verts</p>
+              <p class="tr-panel__dish">Vol-au-vent et tagliatelles au beurre, ou gâteau au fromage et salade verte</p>
             </div>
             <div class="tr-panel__cell">
               <span class="tr-panel__label" data-i18n="menu.dessert">Dessert</span>
-              <p class="tr-panel__dish">Fondant au chocolat, glace vanille</p>
+              <p class="tr-panel__dish">Tarte au citron meringuée</p>
             </div>
           </div>
         </div>
@@ -521,7 +521,7 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js?v=43"></script>
-  <script src="js/main.js?v=43"></script>
+  <script src="js/i18n.js?v=44"></script>
+  <script src="js/main.js?v=44"></script>
 </body>
 </html>
